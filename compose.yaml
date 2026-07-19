@@ -1,0 +1,30 @@
+services:
+  multicut:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      MULTICUT_MODE: cloud
+      MULTICUT_HOST: 0.0.0.0
+      MULTICUT_PORT: 3210
+      MULTICUT_DATA_DIR: /data
+      MULTICUT_API_TOKEN: ${MULTICUT_API_TOKEN:?请设置至少 32 字节的随机令牌}
+      MULTICUT_ALLOWED_HOSTS: ${MULTICUT_ALLOWED_HOSTS:?请设置服务域名；本机验收可用 127.0.0.1}
+      MULTICUT_ALLOWED_ORIGINS: ${MULTICUT_ALLOWED_ORIGINS:-}
+      NOTION_TOKEN: ${NOTION_TOKEN:-}
+      NOTION_PARENT_PAGE_ID: ${NOTION_PARENT_PAGE_ID:-}
+      NOTION_VERSION: ${NOTION_VERSION:-2026-03-11}
+    ports:
+      - "127.0.0.1:3210:3210"
+    volumes:
+      - multicut-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  multicut-data:

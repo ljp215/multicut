@@ -1,0 +1,29 @@
+{
+  "name": "multicut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A resilient WeChat article clipper for local or private-cloud use, with Notion, Evernote, and OpenClaw integration.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check extension/background.js && node --check extension/content.js",
+    "verify": "node src/verify.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "sanitize-html": "^2.17.0",
+    "sharp": "^0.34.5",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2",
+    "undici": "^7.28.0"
+  },
+  "devDependencies": {
+    "@mixmark-io/domino": "^2.2.0"
+  },
+  "license": "MIT"
+}

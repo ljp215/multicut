@@ -1,0 +1,19 @@
+{
+  "deploymentMode": "local",
+  "host": "127.0.0.1",
+  "port": 3210,
+  "dataDir": "./data",
+  "allowedHosts": [],
+  "allowedOrigins": [],
+  "assetDownload": {
+    "maxImages": 120,
+    "maxBytesPerImage": 20971520,
+    "maxTotalBytes": 209715200,
+    "timeoutMs": 45000
+  },
+  "notion": {
+    "token": "",
+    "parentPageId": "",
+    "apiVersion": "2026-03-11"
+  }
+}

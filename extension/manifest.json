@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "MultiCut 微信文章剪藏",
+  "version": "0.1.0",
+  "description": "从已打开的微信公众号页面稳定保存全文和图片到本机 MultiCut。",
+  "permissions": ["activeTab", "scripting", "storage", "pageCapture"],
+  "host_permissions": [
+    "https://mp.weixin.qq.com/*",
+    "https://mmbiz.qpic.cn/*",
+    "https://mmbiz.qlogo.cn/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "保存到 MultiCut",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://mp.weixin.qq.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

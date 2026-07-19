@@ -1,0 +1,17 @@
+.git
+.DS_Store
+node_modules
+.pnpm-store
+data
+config.local.json
+.env
+.env.*
+sources
+AGENTS.md
+*.log
+npm-debug.log*
+test
+extension
+openclaw
+docs
+start-multicut.command

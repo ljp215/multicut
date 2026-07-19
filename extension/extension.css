@@ -1,0 +1,27 @@
+:root { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c201c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f0e8; }
+.popup { width: 340px; }
+header { display: flex; gap: 11px; align-items: center; padding: 18px 18px 12px; }
+header div { display: grid; }
+header small { color: #6b716c; }
+.mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #176046; color: white; font: 700 23px Georgia, serif; }
+.popup main { padding: 14px 18px 18px; }
+.page-title { min-height: 42px; margin: 0 0 14px; font-family: Georgia, "Songti SC", serif; font-size: 17px; line-height: 1.45; }
+button { border: 0; border-radius: 9px; padding: 11px 14px; background: #1d7656; color: white; font: 700 14px inherit; cursor: pointer; }
+button:disabled { opacity: .46; cursor: not-allowed; }
+#capture-button { width: 100%; }
+.status { padding: 10px; border-radius: 8px; background: #ece9e0; color: #5f655f; font-size: 12px; line-height: 1.5; }
+.status.success { background: #dff0e8; color: #15583f; }
+.status.error { background: #f5dfda; color: #8a3026; }
+#open-archive { display: block; color: #1d7656; font-size: 12px; text-align: center; }
+footer { padding: 10px 18px; border-top: 1px solid #ddd8cd; text-align: right; }
+footer button { padding: 4px; background: none; color: #646962; font-size: 12px; }
+.options main { width: min(620px, calc(100% - 40px)); margin: 54px auto; padding: 32px; border: 1px solid #ddd8cd; border-radius: 16px; background: #fffdf7; }
+.options h1 { margin: 18px 0 10px; font-family: Georgia, "Songti SC", serif; font-size: 34px; }
+.options p { color: #656c66; line-height: 1.6; }
+.options label:not(.check) { display: block; margin: 18px 0 6px; font-size: 13px; font-weight: 750; }
+.options input[type="url"], .options input[type="password"] { width: 100%; padding: 12px; border: 1px solid #ccc7bb; border-radius: 9px; font: inherit; }
+.check { display: flex; gap: 8px; align-items: center; margin: 18px 0; }
+.row { display: flex; gap: 9px; }
+.secondary { background: #e8e5dc; color: #252825; }

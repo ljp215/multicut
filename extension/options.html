@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="extension.css"><title>MultiCut 设置</title></head>
+<body class="options">
+  <main>
+    <span class="mark">M</span>
+    <h1>MultiCut 设置</h1>
+    <p>先启动本机 MultiCut，再从首页复制配对码。配对码只保存在这台浏览器中。</p>
+    <form id="options-form">
+      <label for="server-url">本机服务地址</label>
+      <input id="server-url" type="url" required placeholder="http://127.0.0.1:3210">
+      <label for="api-token">配对码</label>
+      <input id="api-token" type="password" required autocomplete="off">
+      <label class="check"><input id="save-mhtml" type="checkbox"> 同时保存高保真 MHTML 网页快照</label>
+      <div class="row"><button type="submit">保存并测试</button><button id="test-button" class="secondary" type="button">只测试连接</button></div>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

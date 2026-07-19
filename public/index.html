@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MultiCut 微信文章剪藏</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">LOCAL-FIRST WECHAT CLIPPER</p>
+      <h1>先稳稳保存，<br>再转去任何地方。</h1>
+      <p class="lede">MultiCut 从你已经打开的微信公众号页面读取正文，把文字和图片存到本机，再转存 Notion 或导出到印象笔记 / Evernote。</p>
+      <div class="health"><span id="health-dot"></span><span id="health-text">正在连接本机服务…</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel capture-panel">
+      <div class="section-heading">
+        <div><p class="step">01 / 快速尝试</p><h2>粘贴文章链接</h2></div>
+        <span class="tag">失败会明确提示改用扩展</span>
+      </div>
+      <form id="capture-form" class="capture-form">
+        <label class="sr-only" for="article-url">微信公众号文章链接</label>
+        <input id="article-url" name="url" type="url" required placeholder="https://mp.weixin.qq.com/s/..." autocomplete="off">
+        <button type="submit">保存全文</button>
+      </form>
+      <p class="hint">微信可能把直接请求送到验证码页。遇到这种情况，请在 Chrome / Edge 中打开原文，再点浏览器扩展；这是最稳定的主路径。</p>
+      <div id="capture-status" class="status" role="status" hidden></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel setup-card">
+        <p class="step">02 / 稳定主路径</p>
+        <h2>安装浏览器扩展</h2>
+        <ol>
+          <li>在 Chrome / Edge 的扩展管理页开启“开发者模式”。</li>
+          <li>选择“加载已解压的扩展程序”，打开下方目录。</li>
+          <li>把配对码复制到扩展设置，之后在微信文章页点击保存。</li>
+        </ol>
+        <div class="copy-field"><code id="extension-directory">正在读取…</code><button data-copy="extension-directory" type="button">复制目录</button></div>
+        <div class="copy-field"><code id="pairing-token">••••••••••••••••</code><button data-copy="pairing-token" type="button">复制配对码</button></div>
+      </article>
+
+      <article class="panel import-card">
+        <p class="step">03 / 最终兜底</p>
+        <h2>导入已保存的 HTML</h2>
+        <p>如果文章只能在微信内打开，可先用浏览器“网页另存为”，再把 HTML 文件交给 MultiCut。</p>
+        <label class="file-picker" for="html-file"><span id="file-label">选择 HTML 文件</span><input id="html-file" type="file" accept="text/html,.html,.htm"></label>
+        <label for="html-source-url">原文地址（可选）</label>
+        <input id="html-source-url" type="url" placeholder="https://mp.weixin.qq.com/s/...">
+        <button id="import-button" class="secondary" type="button" disabled>导入并保存</button>
+        <div id="import-status" class="status" role="status" hidden></div>
+      </article>
+    </section>
+
+    <details class="panel notion-settings">
+      <summary><span><span class="step">04 / 转存目标</span><strong>连接 Notion</strong></span><span id="notion-state" class="tag">尚未配置</span></summary>
+      <div class="notion-settings__body">
+        <p>创建 Notion internal integration，把目标父页面共享给它，然后在这里保存 Token 和父页面地址。凭证只写入本机配置，页面不会再次读取或显示 Token。</p>
+        <form id="notion-form">
+          <label for="notion-token">Internal integration token</label>
+          <input id="notion-token" type="password" required autocomplete="off" placeholder="ntn_... 或 secret_...">
+          <label for="notion-page">目标父页面 URL 或页面 ID</label>
+          <input id="notion-page" type="text" required autocomplete="off" placeholder="https://www.notion.so/...">
+          <button type="submit">保存 Notion 设置</button>
+        </form>
+        <div id="notion-status" class="status" role="status" hidden></div>
+      </div>
+    </details>
+
+    <section class="archive-section">
+      <div class="section-heading">
+        <div><p class="step">本机归档</p><h2>已经保存的文章</h2></div>
+        <button id="refresh-button" class="ghost" type="button">刷新</button>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>第一篇文章会出现在这里。正文先落到本机，即使 Notion 暂时不可用也不会丢。</div>
+      <div id="clip-list" class="clip-list"></div>
+    </section>
+  </main>
+
+  <template id="clip-template">
+    <article class="clip-card">
+      <div class="clip-main">
+        <p class="clip-account"></p>
+        <h3 class="clip-title"></h3>
+        <p class="clip-meta"></p>
+        <p class="clip-warning" hidden></p>
+      </div>
+      <div class="clip-actions">
+        <a class="action-primary html-link" target="_blank" rel="noopener">离线阅读</a>
+        <button class="notion-button" type="button">转存 Notion</button>
+        <a class="markdown-link">Markdown</a>
+        <a class="enex-link">印象笔记 / ENEX</a>
+        <a class="mhtml-link" hidden>网页快照</a>
+        <a class="source-link" target="_blank" rel="noopener">原文</a>
+      </div>
+      <div class="clip-status status" hidden></div>
+    </article>
+  </template>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

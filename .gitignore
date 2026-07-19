@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+data/
+config.local.json
+.env
+.env.*
+!.env.example
+sources/
+AGENTS.md
+.DS_Store
+*.log
